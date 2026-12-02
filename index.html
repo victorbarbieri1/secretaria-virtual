@@ -1,0 +1,411 @@
+TESTE<b>1</b>
+linha2<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Secretária Virtual: sua secretária com IA para agenda e email</title>
+<meta name="description" content="Uma secretária com IA que marca reuniões, resume seus emails e responde por você. Funciona com Google e Microsoft 365.">
+<meta property="og:title" content="Secretária Virtual">
+<meta property="og:description" content="Peça em uma frase: ela marca reuniões, resume emails e responde por você.">
+<meta property="og:type" content="website">
+<style>img{max-width:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: product landing page, confident and modern
+   IDEA a live control room: you type to your secretary and watch the calendar and inbox change
+   PICTURE the interactive demo: chat on the left, a live agenda/inbox panel on the right, auto-playing real requests
+   COLOUR emerald #0c3b2e ground for the hero, mint #3ddc97 support, coral #ff6a4d sharp accent for buy buttons; white body
+   TYPE Sora 600/700 display + Inter text
+   LAYOUT laptop: headline + name/platform controls on top, demo full width beneath; phone: headline, demo, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08140f);--ink:light-dark(#0c1512,#eef5f1);--soft:light-dark(#53605a,#9fb3a9);--line:light-dark(#e2e9e5,#1d3229);--panel:light-dark(#f4f8f6,#0f1e18);--card:light-dark(#ffffff,#122219);--em:#0c3b2e;--em2:#0f4a3a;--mint:#3ddc97;--coral:#ff6a4d;--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.6vw,66px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+p{margin:0}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:14px;background:var(--coral);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px -10px rgba(255,106,77,.7);transition:transform .15s}
+.buy:hover{transform:translateY(-2px)}
+.buy:focus-visible,.seg button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.hero{background:var(--em);color:var(--on);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px)}
+.brand{font:600 18px Sora,sans-serif;display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--mint);display:grid;place-items:center;color:var(--em);font-weight:700}
+.top .buy{min-height:44px;padding:0 18px}
+.headrow{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:end;margin-bottom:28px}
+@media(min-width:900px){.headrow{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.lead{font-size:19px;color:#cfe6dc;margin-top:16px;max-width:34em}
+.ctrls{display:grid;gap:14px;background:var(--em2);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
+.ctrls label{font-size:14px;color:#cfe6dc;display:block;margin-bottom:6px}
+.ctrls input{width:100%;font:600 17px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.18);color:#fff;min-height:46px}
+.seg{display:flex;background:rgba(0,0,0,.2);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:#cfe6dc;border-radius:9px;min-height:40px;cursor:pointer;font-weight:500;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--mint);color:var(--em);font-weight:600}
+.demo{display:grid;grid-template-columns:minmax(0,1fr);background:var(--bg);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1)}
+@media(min-width:900px){.demo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chatcol{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:460px}
+.chead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--em);color:var(--mint);display:grid;place-items:center;font:700 16px Sora,sans-serif;flex:none}
+.chead small{display:block;color:var(--soft);font-size:13px}
+.live{margin-left:auto;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.b{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.45;animation:in .3s ease both}
+.b.me{align-self:flex-end;background:var(--em);color:#fff;border-bottom-right-radius:4px}
+.b.her{align-self:flex-start;background:var(--panel);border-bottom-left-radius:4px;white-space:pre-line}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:blink 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.chips{display:flex;gap:8px;padding:12px 18px 16px;overflow-x:auto;scroll-snap-type:x mandatory;border-top:1px solid var(--line)}
+.chip{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:12px;min-height:420px}
+@media(max-width:899px){.panel{min-height:0}.chatcol{min-height:380px;border-right:0;border-bottom:1px solid var(--line)}}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ph b{font:600 17px Sora,sans-serif}
+.ph span{font-size:13px;color:var(--soft)}
+.day{position:relative;flex:1;min-height:340px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.hr{position:absolute;left:0;right:0;border-top:1px dashed var(--line);font-size:12px;color:var(--soft);padding-left:8px}
+.ev{position:absolute;left:56px;right:10px;border-radius:10px;padding:6px 10px;font-size:13px;background:color-mix(in srgb,var(--soft) 14%,var(--card));border-left:4px solid var(--soft);overflow:hidden;transition:all .4s}
+.ev b{display:block;font-size:14px}
+.ev.new{background:color-mix(in srgb,var(--mint) 22%,var(--card));border-left-color:var(--mint);animation:pop .5s ease both}
+.ev.bad{background:color-mix(in srgb,var(--coral) 16%,var(--card));border-left-color:var(--coral)}
+.ev.gone{opacity:.45;text-decoration:line-through}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;animation:in .35s ease both}
+.row .t{font-weight:600}
+.row .s{color:var(--soft);font-size:13px}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tag.act{background:color-mix(in srgb,var(--coral) 18%,transparent);color:light-dark(#c2381c,#ff8f78)}
+.tag.ok{background:color-mix(in srgb,var(--mint) 25%,transparent);color:light-dark(#0b7a4f,#6ff0b6)}
+.tag.info{background:var(--panel);color:var(--soft);border:1px solid var(--line)}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;display:grid;gap:8px;animation:in .35s ease both}
+.mail .meta{color:var(--soft);font-size:13px}
+.toast{align-self:flex-start;font-size:13px;font-weight:600;background:var(--em);color:var(--mint);border-radius:999px;padding:6px 12px;animation:pop .4s .3s ease both}
+.strip{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:28px;color:#cfe6dc;font-size:15px}
+.strip b{display:block;color:#fff;font:600 17px Sora,sans-serif}
+.sechead{display:grid;gap:12px;margin-bottom:36px;max-width:720px}
+.sechead p{color:var(--soft);font-size:18px}
+.calc{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sl{display:grid;gap:8px;margin-bottom:22px}
+.sl .lab{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.sl output{font:600 18px Sora,sans-serif;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--em);height:28px}
+.res{background:var(--em);color:#fff;border-radius:24px;padding:clamp(24px,4vw,40px);display:grid;gap:10px}
+.res .big{font:700 clamp(56px,8vw,96px)/1 Sora,sans-serif;color:var(--mint)}
+.res p{color:#cfe6dc}
+.res small{color:#9cc3b3;font-size:13px}
+.feat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.f{border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:10px;align-content:start;background:var(--card);transition:transform .2s,border-color .2s}
+.f:hover{transform:translateY(-3px);border-color:var(--mint)}
+.f .ic{width:42px;height:42px;border-radius:12px;background:var(--panel);display:grid;place-items:center}
+.f p{color:var(--soft);font-size:15px}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.st{background:var(--panel);border-radius:20px;padding:22px;display:grid;gap:8px}
+.st .n{width:36px;height:36px;border-radius:50%;background:var(--em);color:var(--mint);display:grid;place-items:center;font:700 16px Sora,sans-serif}
+.st p{color:var(--soft)}
+.price{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.price{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}}
+.pcard{border:2px solid var(--em);border-radius:26px;padding:clamp(24px,4vw,36px);display:grid;gap:16px;background:var(--card)}
+.pcard .val{font:700 clamp(44px,6vw,60px)/1 Sora,sans-serif}
+.pcard .val small{font-size:17px;font-weight:500;color:var(--soft)}
+.pcard .de{display:block;font:500 18px Inter,sans-serif;color:var(--soft);margin-bottom:8px}
+.pcard .de s{color:var(--coral);text-decoration-thickness:2px}
+.off{justify-self:start;background:var(--coral);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:6px 12px}
+.pcard ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pcard li{display:flex;gap:10px}
+.pcard li::before{content:"✓";color:var(--em);font-weight:700}
+:root[data-theme=dark] .pcard li::before{color:var(--mint)}
+.pcard .note{font-size:13px;color:var(--soft)}
+.founder{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.founder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.fq{font:600 clamp(24px,2.6vw,32px)/1.3 Sora,sans-serif;letter-spacing:-.01em}
+.who{display:flex;align-items:center;gap:14px;margin-top:22px}
+.who .pf{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--em);color:var(--mint);display:grid;place-items:center;font:700 20px Sora,sans-serif;flex:none}
+.who b{display:block}.who span{color:var(--soft);font-size:14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.facts .k{font:700 22px Sora,sans-serif;color:var(--em);white-space:nowrap}
+:root[data-theme=dark] .facts .k{color:var(--mint)}
+.tgrid{columns:3 300px;column-gap:16px}
+.tcard{break-inside:avoid;margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px}
+.tcard .hl{justify-self:start;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:color-mix(in srgb,var(--mint) 25%,transparent);color:light-dark(#0b7a4f,#6ff0b6)}
+.tcard q{quotes:"“" "”";font-size:16px;line-height:1.6}
+.tcard .who{margin-top:0}
+.tcard .who .pf{width:44px;height:44px;font-size:16px}
+.stars{color:#f5a623;letter-spacing:2px;font-size:15px}
+.guar{display:flex;gap:16px;align-items:center;border:1px dashed var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
+.guar b{flex:none;font:700 28px Sora,sans-serif;color:var(--em);white-space:nowrap}
+:root[data-theme=dark] .guar b{color:var(--mint)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 18px Sora,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--coral);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--soft);max-width:60em}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none;z-index:5}
+.sticky .buy{width:100%}
+@media(max-width:700px){.sticky{display:block}body{padding-bottom:80px}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <div class="top"><div class="brand"><span class="logo">S</span>Secretária Virtual</div><a class="buy" href="#planos" data-buy>Quero a minha</a></div>
+  <div class="headrow">
+    <div>
+      <h1>Peça. <span id="hname">Beatriz</span> resolve sua agenda e seu email.</h1>
+      <p class="lead">Uma secretária dentro do Claude que marca reuniões, resume seus emails e responde por você. Experimente abaixo.</p>
+    </div>
+    <div class="ctrls">
+      <div><label for="nm">Dê um nome à sua secretária</label><input id="nm" maxlength="16" value="Beatriz" autocomplete="off"></div>
+      <div><label id="pl">Você usa</label><div class="seg" role="group" aria-labelledby="pl"><button type="button" data-p="g" aria-pressed="true">Google</button><button type="button" data-p="m" aria-pressed="false">Microsoft 365</button></div></div>
+    </div>
+  </div>
+  <div class="demo" aria-label="Demonstração interativa">
+    <div class="chatcol">
+      <div class="chead"><div class="av" id="av">B</div><div><b id="cname">Beatriz</b><small>sua secretária no Claude</small></div><span class="live"><i></i>ao vivo</span></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips" role="group" aria-label="Escolha um pedido"></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <div class="strip">
+    <div><b>Google ou Microsoft</b>Agenda, Gmail e Meet, ou Outlook e Teams</div>
+    <div><b>Com o nome que você quiser</b>Ela assina cada mensagem como sua secretária</div>
+    <div><b>Instala sozinha</b>Um arquivo, e o Claude configura tudo com você</div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap calc">
+  <div>
+    <div class="sechead" style="margin-bottom:24px"><h2>Quanto tempo ela devolve para você?</h2><p>Mova os controles conforme sua rotina.</p></div>
+    <div class="sl"><div class="lab"><label for="r1">Reuniões que você marca por semana</label><output id="o1">10</output></div><input type="range" id="r1" min="1" max="40" value="10"></div>
+    <div class="sl"><div class="lab"><label for="r2">Emails que chegam por dia</label><output id="o2">60</output></div><input type="range" id="r2" min="10" max="200" step="5" value="60"></div>
+  </div>
+  <div class="res"><span>Você economiza por mês cerca de</span><span class="big" id="hrs">0 h</span><p id="hrsTxt"></p><small>Estimativa: 6 minutos para combinar cada reunião à mão e 30 segundos para triar cada email.</small></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <div class="sechead"><h2>Tudo o que uma boa secretária faz</h2><p>Você escreve como falaria com uma pessoa. Ela confere as agendas, faz e conta o que fez.</p></div>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band" id="secFounder" hidden><div class="wrap founder">
+  <div>
+    <div class="sechead" style="margin-bottom:20px"><h2 id="fTitle"></h2></div>
+    <p class="fq" id="fQuote"></p>
+    <div class="who" id="fWho"></div>
+  </div>
+  <ul class="facts" id="fFacts"></ul>
+</div></section>
+
+<section class="band" id="secDep" hidden style="background:var(--panel)"><div class="wrap">
+  <div class="sechead"><h2>Quem já usa</h2><p id="depSub"></p></div>
+  <div class="tgrid" id="dep"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sechead"><h2>Ela se instala sozinha</h2><p>Sem manual e sem programação. Você só aprova.</p></div>
+  <div class="steps">
+    <div class="st"><span class="n">1</span><h3>Compre e receba</h3><p>O arquivo de instalação chega no seu email logo depois do pagamento.</p></div>
+    <div class="st"><span class="n">2</span><h3>Entregue ao Claude</h3><p>Anexe o arquivo numa conversa e escreva “Instale minha secretária virtual”.</p></div>
+    <div class="st"><span class="n">3</span><h3>Aprove os passos</h3><p>O Claude confere sua agenda e seu email, pergunta o nome dela e seus horários, instala e faz um teste.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="planos" style="background:var(--panel)"><div class="wrap price">
+  <div class="sechead" style="margin:0"><h2>Comece hoje</h2><p>Pagamento único. A secretária fica na sua conta do Claude, com os seus acessos, e ninguém mais vê seus dados.</p></div>
+  <div class="pcard">
+    <span class="off">Oferta de lançamento: 43% off</span>
+    <h3>Secretária Virtual</h3>
+    <div class="val" id="val"></div>
+    <ul>
+      <li>Agenda, remarca e cancela reuniões</li>
+      <li>Resume emails e agenda quando você pede</li>
+      <li>Responde emails e convites</li>
+      <li>Google ou Microsoft 365</li>
+      <li>Nome e horários do seu jeito</li>
+      <li>Instalação guiada pelo próprio Claude</li>
+    </ul>
+    <a class="buy" href="#" data-buy>Comprar agora</a>
+    <div class="guar" id="guar" hidden></div>
+    <p class="note" id="note"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap" style="max-width:860px">
+  <div class="sechead"><h2>Perguntas frequentes</h2></div>
+  <details><summary>Preciso de qual plano do Claude?</summary><p>De um plano pago (Pro, Max, Team ou Enterprise), que permite usar skills e conectar agenda e email.</p></details>
+  <details><summary>Como recebo depois de pagar?</summary><p>O arquivo de instalação chega automaticamente no email da compra. É só anexá-lo numa conversa do Claude.</p></details>
+  <details><summary>Posso trocar o nome dela depois?</summary><p>Pode, quando quiser: “muda o nome da secretária para Carla”.</p></details>
+  <details><summary>Ela envia coisas sem eu saber?</summary><p>Não. Ela age quando você faz um pedido completo, ou mostra o rascunho e espera sua confirmação.</p></details>
+  <details><summary>Funciona com o Outlook da empresa?</summary><p>Sim, com o Microsoft 365. Em algumas empresas, o TI precisa autorizar a conexão do Claude uma vez.</p></details>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Secretária Virtual para Claude</span><span>Funciona com Google Workspace e Microsoft 365. Claude é um produto da Anthropic.</span></div></footer>
+<div class="sticky"><a class="buy" href="#" data-buy>Quero minha secretária</a></div>
+
+<script>
+{
+  // ===== CONFIGURE AQUI =====
+  const CHECKOUT_URL = "https://pay.kiwify.com.br/6NXVera";         // link do checkout (Kiwify, Hotmart, Mercado Pago…). Vazio = botão abre o WhatsApp
+  const PRECO = "R$ 197,00";          // preço atual. Vazio = mostra "Consulte"
+  const PRECO_DE = "R$ 347,00";       // preço "de" riscado. Vazio = não mostra
+  const WHATSAPP = "5544999263737";
+
+  // ===== PROVA SOCIAL (só aparece na página quando preenchida com informações REAIS) =====
+  // Garantia em dias (ex.: 7). 0 = não mostra.
+  const GARANTIA_DIAS = 0;
+
+  // Seu caso real. Deixe texto vazio ("") para esconder a seção.
+  const CASO_FUNDADOR = {
+    titulo: "Eu criei a secretária para mim primeiro",
+    texto: "",                       // ex.: "Eu usava 1 hora por dia só para marcar reunião. Hoje eu peço em uma frase e ela resolve."
+    nome: "Victor Barbieri",
+    cargo: "",                       // ex.: "Diretor de Novos Negócios"
+    foto: "",                        // caminho ou link da foto (opcional). Vazio = iniciais
+    fatos: [
+      // [ "número ou destaque", "o que aconteceu de verdade" ],
+      // [ "10 pessoas", "Remarcou uma imersão cruzando a agenda de todos em menos de 1 minuto" ],
+    ]
+  };
+
+  // Depoimentos reais, com autorização de cada pessoa (autorizado: true).
+  // Só entram na página os que tiverem autorizado: true e texto preenchido.
+  const DEPOIMENTOS = [
+    // { nome: "Nome Sobrenome", cargo: "Cargo · Empresa", foto: "", destaque: "Ganhou X horas por semana",
+    //   texto: "O que a pessoa disse, com as palavras dela.", estrelas: 5, autorizado: true },
+  ];
+  // ==========================
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  let name = "Beatriz", plat = "g", cur = 0, timer = null, auto = true, runId = 0;
+  const P = () => plat === "g" ? {meet:"Google Meet", mail:"Gmail", cal:"Google Agenda"} : {meet:"Teams", mail:"Outlook", cal:"Outlook"};
+
+  const buyHref = CHECKOUT_URL || ("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Quero comprar a Secretária Virtual no Claude."));
+  document.querySelectorAll("[data-buy]").forEach(a => { if (a.getAttribute("href") !== "#planos") { a.href = buyHref; a.target = "_blank"; a.rel = "noopener"; } });
+  $("#val").innerHTML = PRECO ? (PRECO_DE ? `<span class="de">de <s>${esc(PRECO_DE)}</s> por</span>` : "") + `<span style="white-space:nowrap">${esc(PRECO)}</span>` + " <small>pagamento único</small>" : "Consulte";
+  if (PRECO) document.querySelectorAll(".sticky .buy, .top .buy").forEach(a => a.textContent = (a.closest(".top") ? "Quero a minha · " : "Quero minha secretária · ") + PRECO.replace(",00", ""));
+  $("#note").textContent = CHECKOUT_URL ? "Pix, cartão ou boleto. Entrega automática por email." : "Fale com a gente pelo WhatsApp: (44) 99926-3737.";
+
+  const base = [["09:00","10:00","Alinhamento da equipe",""],["14:00","15:00","Cliente Alfa",""],["15:00","16:00","Revisão do orçamento",""]];
+  const toY = t => { const [h,m] = t.split(":").map(Number); return ((h + m/60) - 8) / 10 * 100; };
+  function dayView(title, sub, evs){
+    const hours = [8,10,12,14,16].map(h => `<div class="hr" style="top:${(h-8)*10}%">${h}h</div>`).join("");
+    const blocks = evs.map(([a,b,t,c,d]) => `<div class="ev ${c}" style="top:calc(${toY(a)}% + 2px);height:calc(${toY(b)-toY(a)}% - 4px)"><b>${esc(t)}</b>${esc(d || a + "–" + b)}</div>`).join("");
+    return `<div class="ph"><b>${title}</b><span>${sub}</span></div><div class="day">${hours}${blocks}</div>`;
+  }
+  const scen = [
+    {chip:"Agendar reunião", me:"Agenda terça às 10h com a Marina e o Paulo, online, 1h. Assunto: proposta comercial.",
+     her:()=>`Pronto! Marina e Paulo estão livres às 10h. Convite enviado com link do ${P().meet}.\nO Paulo é de fora da empresa, então não consegui ver a agenda dele.`,
+     panel:()=>dayView("Terça, 08/12", P().cal, [...base, ["10:00","11:00","Proposta comercial","new","10:00–11:00 · "+P().meet]]) + `<span class="toast">3 convites enviados</span>`},
+    {chip:"Resumir emails", me:"Resume meus emails de hoje. Tem algo urgente?",
+     her:()=>"2 precisam de você: o financeiro pede aprovação do orçamento até amanhã, e a Ana quer o contrato revisado.\nMais 4 são só para saber. Quer que eu responda algum?",
+     panel:()=>`<div class="ph"><b>Caixa de entrada</b><span>${P().mail} · hoje</span></div><div class="list">${[
+       ["act","Precisa de você","Financeiro","Aprovar orçamento até amanhã"],["act","Precisa de você","Ana Souza","Revisar contrato"],
+       ["info","Para saber","RH","Recesso de fim de ano"],["info","Para saber","Paulo","Material da reunião"],["info","Para saber","TI","Manutenção sábado"]
+     ].map((r,i)=>`<div class="row" style="animation-delay:${i*.08}s"><span class="tag ${r[0]}">${r[1]}</span><div><div class="t">${r[2]}</div><div class="s">${r[3]}</div></div></div>`).join("")}</div>`},
+    {chip:"O que tenho amanhã?", me:"O que tenho amanhã?",
+     her:()=>"Amanhã você tem 3 compromissos. Atenção: às 15h a Revisão do orçamento bate com a Visita técnica.\nQuer que eu proponha outro horário para uma delas?",
+     panel:()=>dayView("Quarta, 09/12", "amanhã", [["09:00","10:00","Alinhamento da equipe",""],["15:00","16:00","Revisão do orçamento","bad"],["15:00","16:30","Visita técnica","bad","15:00–16:30 · conflito"]])},
+    {chip:"Responder email", me:"Responde a Ana dizendo que aprovo a proposta e peço o contrato até sexta.",
+     her:()=>"Respondido na mesma conversa com a Ana, cordial e só com o que você pediu.",
+     panel:()=>`<div class="ph"><b>Resposta enviada</b><span>${P().mail}</span></div><div class="mail"><div class="meta">Para: Ana Souza · Re: Proposta comercial</div><div>Olá, Ana! Aqui é ${esc(name)}, secretária do Carlos.</div><div>O Carlos aprovou a proposta e pede, por gentileza, o envio do contrato até sexta-feira.</div><div>Obrigada!<br>${esc(name)}</div></div><span class="toast">Enviado</span>`},
+    {chip:"Cancelar e avisar", me:"Cancela a reunião das 15h e avisa todos que foi por agenda externa.",
+     her:()=>"Cancelada e todos avisados. Já achei a próxima data em que todos podem: quinta às 15h. Quer que eu remarque?",
+     panel:()=>dayView("Terça, 08/12", P().cal, [base[0], base[1], ["15:00","16:00","Revisão do orçamento","gone","cancelada · 4 avisados"], ["16:00","17:00","Livre agora","new","horário liberado"]])}
+  ];
+
+  $("#chips").innerHTML = scen.map((s,i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false">${s.chip}</button>`).join("");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+  async function play(i){
+    const id = ++runId; cur = i; const s = scen[i];
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(+c.dataset.i === i)));
+    const m = $("#msgs"); m.innerHTML = "";
+    const me = document.createElement("div"); me.className = "b me"; me.textContent = s.me; m.appendChild(me);
+    $("#panel").innerHTML = `<div class="ph"><b>…</b><span>${name} está trabalhando</span></div>`;
+    await wait(500); if (id !== runId) return;
+    const her = document.createElement("div"); her.className = "b her"; her.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; m.appendChild(her);
+    await wait(1100); if (id !== runId) return;
+    $("#panel").innerHTML = s.panel();
+    const txt = s.her() + "\n— " + name; her.textContent = "";
+    if (reduce) { her.textContent = txt; } else { for (let k = 0; k <= txt.length; k += 2) { if (id !== runId) return; her.textContent = txt.slice(0, k); await wait(14); } her.textContent = txt; }
+    if (auto) { clearTimeout(timer); timer = setTimeout(() => auto && play((cur + 1) % scen.length), 5200); }
+  }
+  $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; auto = false; clearTimeout(timer); play(+b.dataset.i); });
+
+  function setName(v){
+    name = (v || "").trim() || "Beatriz";
+    ["#hname","#cname"].forEach(s => $(s).textContent = name);
+    $("#av").textContent = name.charAt(0).toUpperCase();
+  }
+  $("#nm").addEventListener("input", e => setName(e.target.value));
+  $("#nm").addEventListener("change", () => play(cur));
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    plat = b.dataset.p; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); auto = false; clearTimeout(timer); play(cur);
+  }));
+
+  const feats = [
+    ["M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z","Agenda reuniões","Cruza as agendas de todos, respeita seu almoço e seu horário, e manda os convites com link."],
+    ["M4 4h16v16H4zM4 8l8 5 8-5","Resume seus emails","Separa o que precisa de você do que é só para saber, e deixa o que é pessoal de fora."],
+    ["M12 8v4l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z","Resume sua agenda","Hoje, amanhã ou a semana, em ordem, com conflitos e convites sem resposta em destaque."],
+    ["M3 12h12M11 6l6 6-6 6M21 4v16","Responde por você","Responde emails e convites, só com o que você pediu, assinando como sua secretária."],
+    ["M4 4l16 16M20 4L4 20","Remarca e cancela","Avisa todos os convidados e já sugere a próxima data em que todos podem."],
+    ["M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z","Com as suas regras","Nunca inventa destinatários e não conta a ninguém o que tem na sua agenda."]
+  ];
+  $("#feat").innerHTML = feats.map(([d,t,p]) => `<div class="f"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span><h3>${t}</h3><p>${p}</p></div>`).join("");
+
+  const ini = n => String(n || "").trim().split(/\s+/).map(p => p[0] || "").slice(0, 2).join("").toUpperCase();
+  const who = (p, small) => `${p.foto ? `<img class="pf" src="${esc(p.foto)}" alt="">` : `<span class="pf">${esc(ini(p.nome))}</span>`}<div><b>${esc(p.nome)}</b>${p.cargo ? `<span>${esc(p.cargo)}</span>` : ""}</div>`;
+
+  if (CASO_FUNDADOR.texto.trim()) {
+    $("#fTitle").textContent = CASO_FUNDADOR.titulo;
+    $("#fQuote").textContent = "“" + CASO_FUNDADOR.texto.trim() + "”";
+    $("#fWho").innerHTML = who(CASO_FUNDADOR);
+    $("#fFacts").innerHTML = CASO_FUNDADOR.fatos.map(([k, t]) => `<li><span class="k">${esc(k)}</span><span>${esc(t)}</span></li>`).join("");
+    $("#secFounder").hidden = false;
+  }
+
+  const deps = DEPOIMENTOS.filter(d => d.autorizado === true && String(d.texto || "").trim());
+  if (deps.length) {
+    $("#dep").innerHTML = deps.map(d => `<figure class="tcard">${d.estrelas ? `<span class="stars" aria-label="${d.estrelas} de 5 estrelas">${"★".repeat(Math.min(5, d.estrelas))}</span>` : ""}${d.destaque ? `<span class="hl">${esc(d.destaque)}</span>` : ""}<q>${esc(d.texto.trim())}</q><figcaption class="who">${who(d)}</figcaption></figure>`).join("");
+    $("#depSub").textContent = deps.length === 1 ? "O que diz quem já tem a secretária." : `O que dizem ${deps.length} pessoas que já têm a secretária.`;
+    $("#secDep").hidden = false;
+  }
+
+  if (GARANTIA_DIAS > 0) {
+    $("#guar").innerHTML = `<b>${GARANTIA_DIAS} dias</b><span>de garantia. Se não gostar, devolvemos 100% do valor, sem perguntas.</span>`;
+    $("#guar").hidden = false;
+  }
+
+  function calc(){
+    const r = +$("#r1").value, e = +$("#r2").value;
+    $("#o1").textContent = r; $("#o2").textContent = e;
+    const h = Math.round((r * 6 * 4.3 + e * 0.5 * 21) / 60);
+    $("#hrs").textContent = h + " h";
+    $("#hrsTxt").textContent = `Quase ${Math.max(1, Math.round(h / 8))} dia${h >= 12 ? "s" : ""} de trabalho por mês livres para o que importa.`;
+  }
+  ["#r1","#r2"].forEach(s => $(s).addEventListener("input", calc)); calc();
+
+  play(0);
+}
+</script>
+
+</body>
+</html>
