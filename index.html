@@ -422,5 +422,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 </script>
 
+<script>
+  window.RamusWebchat = {
+    webchatId: '9bc8e59f-f35c-401b-bdff-53fa0cf9268c',
+    greeting: 'Olá! Como posso ajudar?',
+  };
+
+  const scriptElement = Object.assign(document.createElement('script'), {
+    src: 'https://server.ramus.unicive.edu.br/api/v1/webchat/v6/ramus-webchat.js',
+    integrity: 'sha384-M6JruAbR5p4UZYktYthqpq8xXF0H+jMoJzu3xVmcAxWL46w94V+I9LpPSs1tui4P',
+    crossOrigin: 'anonymous',
+    defer: true,
+  });
+
+  document.head.appendChild(scriptElement);
+</script>
 </body>
 </html>
